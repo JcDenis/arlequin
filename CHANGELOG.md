@@ -1,3 +1,7 @@
+arlequin 2.41 - 2026.12.03
+===========================================================
+* [fix] No more PHP notice on public pages from cookies names (blog uid larger than PHP_INT_MAX)
+
 arlequin 2.40 - 2026.11.14
 ===========================================================
 * New 2.40 widgets methods
