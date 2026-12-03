@@ -90,9 +90,15 @@ class Frontend
         return true;
     }
 
+    /**
+     * Get cookies names suffix for the current blog.
+     *
+     * Only the 12 first characters of the blog uid are converted:
+     * the full uid is larger than PHP_INT_MAX and base_convert() emits a notice.
+     */
     protected static function cookieSuffix(): string
     {
-        return base_convert(App::blog()->uid(), 16, 36);
+        return base_convert(substr(App::blog()->uid(), 0, 12), 16, 36);
     }
 
     public static function adjustCache(): void
