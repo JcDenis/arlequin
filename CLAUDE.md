@@ -29,7 +29,7 @@ Required Dotclear and PHP versions: see `_define.php`.
 
 ## Pitfalls
 
-* None recorded yet: add here the traps met while working on the module.
+* Cookies names end with a suffix made from the blog uid (`Frontend::cookieSuffix()`): convert only a part of the uid, the full uid is larger than `PHP_INT_MAX` and `base_convert()` emits a notice on every public page (and breaks API answers).
 
 ## Testing
 
